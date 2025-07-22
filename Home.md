@@ -84,6 +84,16 @@ JustBingo is a bingo platform supporting two backend options:
    ```
    PocketBase will launch a web admin interface at `http://localhost:8090/_/`.
 
+3. Create the Scheme manually like described in the Setup folder in the project, or import this scheme:
+[pb_schema.json](https://github.com/user-attachments/files/21369645/pb_schema.json)
+
+Please Note:
+This only contains the bingoFields and bingoGrids scheme. The users scheme needs to be configured manually.
+For a JustBingo instance its recomended to:
+- Set API Rules of the users collection to `@request.auth.id != ""` for all the different methodes except the Update rule. I would disable that.
+- Just Ignore the verified field. JustBingo completly ignores that meaning no emails need to be send out.
+- Also you can delete the `avatar` fields if you want, because its not used.
+
 #### 2. JustBingo Integration
 
 - Drag either of the appsettings.json template from the setup folder into the root of the public folder. (YES ALL DATA ENTERED IS PUBLIC!)
